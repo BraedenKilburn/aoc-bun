@@ -9,8 +9,8 @@
 		"format": "prettier 'src/**/*.ts' --write"
 	},
 	"devDependencies": {
-		"@types/bun": "^1.1.14",
-		"prettier": "3.4.2",
-		"typescript": "^5.7.2"
+		"@types/bun": "^1.3.3",
+		"prettier": "3.7.3",
+		"typescript": "^5.9.3"
 	}
 }

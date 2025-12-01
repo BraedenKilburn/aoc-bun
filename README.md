@@ -64,14 +64,14 @@ YEAR=2024
 **6. Generate your first puzzle folder**
 
 ```bash
-bun run generate day=1
+bun run aoc:generate --day 1
 ```
 
 **7. Start solving!**
 
 ```bash
-bun run aoc 2024 1      # Run once
-bun run aoc:watch 2024 1 # Run with hot reload
+bun run aoc 2025 1      # Run once
+bun run aoc:watch 2025 1 # Run with hot reload
 ```
 
 ## 📁 What You Get
@@ -79,7 +79,7 @@ bun run aoc:watch 2024 1 # Run with hot reload
 When you generate a new puzzle, you'll get a folder with everything you need:
 
 ```
-src/2024/1/
+src/2025/1/
 ├── index.ts    # Main entry point
 ├── 1.ts        # Part one solution
 ├── 2.ts        # Part two solution
