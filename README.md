@@ -88,19 +88,22 @@ When you generate a new puzzle, you'll get a folder with everything you need:
 
 ```
 src/2026/1/
-├── index.ts    # Main entry point
-├── 1.ts        # Part one solution
-├── 2.ts        # Part two solution
-├── input.txt   # Your puzzle input (gitignored)
-└── example.txt # For example test cases
+├── index.ts      # Main entry point
+├── index.test.ts # Checks both parts against the example answers
+├── parse.ts      # Turns the raw input into what both parts need
+├── 1.ts          # Part one solution
+├── 2.ts          # Part two solution
+├── input.txt     # Your puzzle input (gitignored)
+└── example.txt   # For example test cases
 ```
 
 ## 💡 Pro Tips
 
 - Use `example.txt` to test your solution with the puzzle's example data
+- Put the example answers in `expected` in `index.test.ts`, then run `bun test src/2026/1` (each test stays skipped until its answer is filled in)
 - The template automatically measures execution time for each part
 - Hot reload with `aoc:watch` makes testing iterations quick
-- `bun run check` runs the typecheck, linter, and format check (CI runs it too)
+- `bun run check` runs the typecheck, linter, format check, and tests (CI runs it too)
 - `bun run format` and `bun run lint:fix` fix most issues automatically
 - Install the recommended Oxc editor extension to format on save
 
