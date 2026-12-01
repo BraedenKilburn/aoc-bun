@@ -1,12 +1,13 @@
 import partOne from './1';
 import partTwo from './2';
+import parse from './parse';
 
 // With Bun, text files can be imported as strings.
 // Start with the example, then switch to your real input.
 import input from './example.txt';
 // import input from './input.txt';
 
-const inputArray = input.split('\n');
+const inputArray = parse(input);
 
 const start = performance.now();
 

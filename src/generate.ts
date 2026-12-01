@@ -82,15 +82,19 @@ async function fetchInput(): Promise<string> {
 // fetches the (gitignored) input without touching existing solutions.
 console.log(`\n🎄 Scaffolding Day ${day}, ${year}...`);
 
-const [solutionTemplate, indexTemplate] = await Promise.all([
-  Bun.file(join(rootDir, 'solution.template.ts')).text(),
-  Bun.file(join(rootDir, 'index.template.ts')).text(),
-]);
+const [solutionTemplate, indexTemplate, parseTemplate, testTemplate] =
+  await Promise.all(
+    ['solution', 'index', 'parse', 'test'].map((name) =>
+      Bun.file(join(rootDir, `${name}.template.ts`)).text(),
+    ),
+  );
 
 const files: Record<string, () => string | Promise<string>> = {
   'input.txt': async () => (await fetchInput()).trimEnd(),
   'example.txt': () => '',
   'index.ts': () => indexTemplate,
+  'index.test.ts': () => testTemplate,
+  'parse.ts': () => parseTemplate,
   '1.ts': () => solutionTemplate.replace('partNumber', 'partOne'),
   '2.ts': () => solutionTemplate.replace('partNumber', 'partTwo'),
 };
