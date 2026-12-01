@@ -1,4 +1,4 @@
-import { parseArgs } from 'util';
+import { parseArgs } from 'node:util';
 
 const { positionals } = parseArgs({
   args: Bun.argv.slice(2),
@@ -6,11 +6,16 @@ const { positionals } = parseArgs({
   allowPositionals: true,
 });
 
-const [year, day] = positionals;
+// `aoc <day>` uses YEAR (or the current year); `aoc <year> <day>` is explicit.
+const [year, day] =
+  positionals.length === 1
+    ? [Bun.env.YEAR ?? String(new Date().getFullYear()), positionals[0]]
+    : positionals;
+
 if (!year || !day) {
-	console.error('Usage: bun run aoc <year> <day>');
-	console.error('Example: bun run aoc 2024 1');
-	process.exit(1);
+  console.error('Usage: bun run aoc [year] <day>');
+  console.error('Example: bun run aoc 2026 1');
+  process.exit(1);
 }
 
 await import(`./src/${year}/${day}/index.ts`);

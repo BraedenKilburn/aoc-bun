@@ -10,7 +10,8 @@ Key features include:
 
 - **Easy Setup**: Clone the repository and get started with a single command.
 - **Organized Structure**: Each puzzle is neatly organized into its own folder with all necessary files.
-- **Convenient Scripts**: Run puzzles, watch for changes, and format your code effortlessly.
+- **Convenient Scripts**: Run puzzles, watch for changes, lint, format, and typecheck.
+- **Fast Tooling**: [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) for linting and formatting, TypeScript 7 for type checking.
 - **Customizable**: Adjust your session token and target year easily through environment variables.
 
 Join the fun and challenge yourself with daily coding puzzles while enhancing your programming skills!
@@ -40,12 +41,15 @@ bun install
 cp .env.sample .env
 ```
 
-**5. Add your Advent of Code session token to `.env`**
+**5. Fill in `.env`**
 
 ```bash
 AOC_SESSION=your_session_token_here
-YEAR=2024
+AOC_CONTACT=you@example.com
+# YEAR=2026  # optional, defaults to the current year
 ```
+
+`AOC_CONTACT` is sent in the `User-Agent` header with your repo URL when fetching inputs, as the [r/adventofcode automation FAQ](https://www.reddit.com/r/adventofcode/wiki/faqs/automation) asks. The address you commit with is a good choice.
 
 **🔑 Getting Your Session Token**
 
@@ -64,13 +68,17 @@ YEAR=2024
 **6. Generate your first puzzle folder**
 
 ```bash
-bun run aoc:generate --day 1
+bun run aoc:generate --day 1             # current year (or YEAR)
+bun run aoc:generate --day 1 --year 2025 # a specific year
 ```
+
+The generator only creates files that are missing, so on a fresh clone it fetches your (gitignored) input without touching existing solutions.
 
 **7. Start solving!**
 
 ```bash
-bun run aoc 2025 1      # Run once
+bun run aoc 1            # Run once (current year)
+bun run aoc 2025 1       # Run a specific year
 bun run aoc:watch 2025 1 # Run with hot reload
 ```
 
@@ -79,11 +87,11 @@ bun run aoc:watch 2025 1 # Run with hot reload
 When you generate a new puzzle, you'll get a folder with everything you need:
 
 ```
-src/2025/1/
+src/2026/1/
 ├── index.ts    # Main entry point
 ├── 1.ts        # Part one solution
 ├── 2.ts        # Part two solution
-├── input.txt   # Your puzzle input
+├── input.txt   # Your puzzle input (gitignored)
 └── example.txt # For example test cases
 ```
 
@@ -92,6 +100,12 @@ src/2025/1/
 - Use `example.txt` to test your solution with the puzzle's example data
 - The template automatically measures execution time for each part
 - Hot reload with `aoc:watch` makes testing iterations quick
-- All source files are automatically formatted with `bun run format`
+- `bun run check` runs the typecheck, linter, and format check (CI runs it too)
+- `bun run format` and `bun run lint:fix` fix most issues automatically
+- Install the recommended Oxc editor extension to format on save
 
-Want to try a different year? Just update `YEAR` in your `.env` file!
+## 🙏 Please Don't Publish Your Inputs
+
+The [Advent of Code about page](https://adventofcode.com/about) asks that public repositories don't include the puzzle text or your inputs. `input.txt` is gitignored for that reason, so keep it that way.
+
+Also be gentle with automated requests: the generator only downloads an input when it doesn't already exist locally.

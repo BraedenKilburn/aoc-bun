@@ -1,10 +1,12 @@
-import partOne from "./1";
-import partTwo from "./2";
+import partOne from './1';
+import partTwo from './2';
 
-// With Bun, text files can be imported as strings
-import input from "./input.txt";
+// With Bun, text files can be imported as strings.
+// Start with the example, then switch to your real input.
+import input from './example.txt';
+// import input from './input.txt';
 
-const inputArray = input.split("\n");
+const inputArray = input.split('\n');
 
 const start = performance.now();
 
