@@ -1,4 +1,8 @@
 .DS_Store
 node_modules
+.env
 *.env
+
+# Advent of Code asks that inputs not be published:
+# https://adventofcode.com/about
 input.txt
