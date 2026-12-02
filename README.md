@@ -101,6 +101,7 @@ src/2026/1/
 
 - Use `example.txt` to test your solution with the puzzle's example data
 - Put the example answers in `expected` in `index.test.ts`, then run `bun test src/2026/1` (each test stays skipped until its answer is filled in)
+- `bun run test:watch src/2026/1` re-runs the example tests on every save
 - The template automatically measures execution time for each part
 - Hot reload with `aoc:watch` makes testing iterations quick
 - `bun run check` runs the typecheck, linter, format check, and tests (CI runs it too)
